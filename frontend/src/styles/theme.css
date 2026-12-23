@@ -1,0 +1,49 @@
+
+:root {
+  --primary-color: #2563eb;
+  --secondary-color: #64748b;
+  --success-color: #16a34a;
+  --danger-color: #dc2626;
+  --warning-color: #f59e0b;
+  --background-color: #f8fafc;
+  --sidebar-color: #172033;
+  --card-radius: 12px;
+}
+
+/* Global styling */
+body {
+  background-color: var(--background-color);
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+/* Cards */
+.card {
+  border-radius: var(--card-radius);
+  border: none;
+}
+
+/* Primary buttons */
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+/* Sidebar */
+.sidebar {
+  background-color: var(--sidebar-color);
+}
+
+/* Links */
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}

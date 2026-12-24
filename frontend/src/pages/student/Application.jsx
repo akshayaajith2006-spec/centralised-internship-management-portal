@@ -126,6 +126,14 @@ function Application() {
                 <option value="Cyber Security">Cyber Security</option>
                 <option value="Data Science">Data Science</option>
                 <option value="Artificial Intelligence">Artificial Intelligence</option>
+                <option value="Machine Learning">Machine Learning</option>
+                <option value="Software Development">Software Development</option>
+                <option value="Mobile App Development">Mobile App Development</option>
+                <option value="Cloud Computing & DevOps">Cloud Computing & DevOps</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="IoT & Embedded Systems">IoT & Embedded Systems</option>
+                <option value="Blockchain Development">Blockchain Development</option>
+                <option value="Networking & System Administration">Networking & System Administration</option>
               </select>
             </div>
 

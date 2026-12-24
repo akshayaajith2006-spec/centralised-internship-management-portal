@@ -16,27 +16,83 @@ function Register() {
   })
 
   const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
 
   function handleChange(e) {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    })
+    const { name, value } = e.target
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }))
+
     setError('')
+    setSuccess('')
   }
 
   function handleSubmit(e) {
     e.preventDefault()
+    setError('')
+    setSuccess('')
 
+    // Full name validation
+    if (!/^[A-Za-z\s.]+$/.test(formData.fullName.trim())) {
+      setError('Please enter a valid full name.')
+      return
+    }
+
+    // Email validation
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      setError('Please enter a valid email address.')
+      return
+    }
+
+    // Phone validation
+    if (!/^[6-9]\d{9}$/.test(formData.phone)) {
+      setError('Enter a valid 10-digit Indian phone number.')
+      return
+    }
+
+    // Department validation
+    if (!formData.department.trim()) {
+      setError('Please enter your department.')
+      return
+    }
+
+    // Academic year validation
+    if (!formData.year) {
+      setError('Please select your academic year.')
+      return
+    }
+
+    // Password validation
     if (formData.password.length < 8) {
       setError('Password must contain at least 8 characters.')
       return
     }
 
+    if (!/[A-Z]/.test(formData.password)) {
+      setError('Password must contain at least one uppercase letter.')
+      return
+    }
+
+    if (!/[0-9]/.test(formData.password)) {
+      setError('Password must contain at least one number.')
+      return
+    }
+
+    if (!/[!@#$%^&*]/.test(formData.password)) {
+      setError('Password must contain at least one special character (!@#$%^&*).')
+      return
+    }
+
+    // Confirm password
     if (formData.password !== formData.confirmPassword) {
       setError('Passwords do not match.')
       return
     }
+
+    setSuccess('Registration form validated successfully!')
 
     alert('Registration form completed! Backend connection is pending.')
     navigate('/login')
@@ -55,6 +111,10 @@ function Register() {
 
         {error && (
           <div className="alert alert-danger">{error}</div>
+        )}
+
+        {success && (
+          <div className="alert alert-success">{success}</div>
         )}
 
         <form onSubmit={handleSubmit}>
@@ -90,9 +150,10 @@ function Register() {
               type="tel"
               name="phone"
               className="form-control"
-              placeholder="Enter your phone number"
+              placeholder="10-digit phone number"
               value={formData.phone}
               onChange={handleChange}
+              maxLength={10}
               required
             />
           </div>
@@ -139,6 +200,9 @@ function Register() {
               minLength={8}
               required
             />
+            <small className="text-muted">
+              Include uppercase, number and special character.
+            </small>
           </div>
 
           <div className="mb-3">

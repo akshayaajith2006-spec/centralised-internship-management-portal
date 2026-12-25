@@ -3,12 +3,23 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const pool = require('./db');
 const session = require('express-session');
+const MySQLStore = require('express-mysql-session')(session);
 const { rateLimit } = require('express-rate-limit');
 
 const app = express();
 app.use(express.json());
+const allowedOrigins = ['http://localhost:5000', 'http://localhost:5173'];
+
+app.use((req, res, next) => {
+  const origin = req.get('origin');
+  if (req.method !== 'GET' && origin && !allowedOrigins.includes(origin)) {
+    return res.status(403).json({ success: false, error: { code: 'BAD_ORIGIN' } });
+  }
+  next();
+});
 
 app.use(session({
+  store: new MySQLStore({}, pool),
   secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,

@@ -28,3 +28,48 @@ CREATE TABLE applications (
   FOREIGN KEY (student_id) REFERENCES users(id),
   FOREIGN KEY (reviewed_by) REFERENCES users(id)
 );
+
+CREATE TABLE projects (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  description VARCHAR(2000) NOT NULL,
+  capacity INT NOT NULL,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE project_assignments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL UNIQUE,
+  project_id INT NOT NULL,
+  mentor_id INT NOT NULL,
+  assigned_by INT NOT NULL,
+  status ENUM('assigned','in_progress','submitted_for_review','completed') NOT NULL DEFAULT 'assigned',
+  FOREIGN KEY (student_id) REFERENCES users(id),
+  FOREIGN KEY (project_id) REFERENCES projects(id),
+  FOREIGN KEY (mentor_id) REFERENCES users(id),
+  FOREIGN KEY (assigned_by) REFERENCES users(id)
+);
+CREATE TABLE projects (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  description VARCHAR(2000) NOT NULL,
+  capacity INT NOT NULL,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE project_assignments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL UNIQUE,
+  project_id INT NOT NULL,
+  mentor_id INT NOT NULL,
+  assigned_by INT NOT NULL,
+  status ENUM('assigned','in_progress','submitted_for_review','completed') NOT NULL DEFAULT 'assigned',
+  FOREIGN KEY (student_id) REFERENCES users(id),
+  FOREIGN KEY (project_id) REFERENCES projects(id),
+  FOREIGN KEY (mentor_id) REFERENCES users(id),
+  FOREIGN KEY (assigned_by) REFERENCES users(id)
+);

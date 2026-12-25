@@ -6,7 +6,8 @@ CREATE TABLE users (
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-CREATE TABLE IF NOT EXISTS student_profiles (
+
+CREATE TABLE student_profiles (
   user_id INT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
   student_number VARCHAR(30) NOT NULL UNIQUE,
@@ -46,33 +47,15 @@ CREATE TABLE project_assignments (
   mentor_id INT NOT NULL,
   assigned_by INT NOT NULL,
   status ENUM('assigned','in_progress','submitted_for_review','completed') NOT NULL DEFAULT 'assigned',
+  completed_by INT,
+  completed_at TIMESTAMP NULL,
   FOREIGN KEY (student_id) REFERENCES users(id),
   FOREIGN KEY (project_id) REFERENCES projects(id),
   FOREIGN KEY (mentor_id) REFERENCES users(id),
-  FOREIGN KEY (assigned_by) REFERENCES users(id)
-);
-CREATE TABLE projects (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  title VARCHAR(150) NOT NULL,
-  description VARCHAR(2000) NOT NULL,
-  capacity INT NOT NULL,
-  start_date DATE NOT NULL,
-  end_date DATE NOT NULL,
-  active BOOLEAN NOT NULL DEFAULT TRUE
+  FOREIGN KEY (assigned_by) REFERENCES users(id),
+  FOREIGN KEY (completed_by) REFERENCES users(id)
 );
 
-CREATE TABLE project_assignments (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  student_id INT NOT NULL UNIQUE,
-  project_id INT NOT NULL,
-  mentor_id INT NOT NULL,
-  assigned_by INT NOT NULL,
-  status ENUM('assigned','in_progress','submitted_for_review','completed') NOT NULL DEFAULT 'assigned',
-  FOREIGN KEY (student_id) REFERENCES users(id),
-  FOREIGN KEY (project_id) REFERENCES projects(id),
-  FOREIGN KEY (mentor_id) REFERENCES users(id),
-  FOREIGN KEY (assigned_by) REFERENCES users(id)
-);
 CREATE TABLE progress_updates (
   id INT AUTO_INCREMENT PRIMARY KEY,
   assignment_id INT NOT NULL,
@@ -83,20 +66,14 @@ CREATE TABLE progress_updates (
   FOREIGN KEY (assignment_id) REFERENCES project_assignments(id)
 );
 
-ALTER TABLE project_assignments
-  ADD completed_by INT, ADD completed_at TIMESTAMP NULL,
-  ADD FOREIGN KEY (completed_by) REFERENCES users(id);
-  CREATE TABLE progress_updates (
+CREATE TABLE certificates (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  assignment_id INT NOT NULL,
-  progress_text VARCHAR(2000) NOT NULL,
-  submitted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  mentor_feedback VARCHAR(2000),
-  feedback_at TIMESTAMP NULL,
-  FOREIGN KEY (assignment_id) REFERENCES project_assignments(id)
+  assignment_id INT NOT NULL UNIQUE,
+  certificate_number VARCHAR(40) NOT NULL UNIQUE,
+  verification_token_hash CHAR(64) NOT NULL UNIQUE,
+  issued_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  issued_by INT NOT NULL,
+  revoked_at TIMESTAMP NULL,
+  FOREIGN KEY (assignment_id) REFERENCES project_assignments(id),
+  FOREIGN KEY (issued_by) REFERENCES users(id)
 );
-
-ALTER TABLE project_assignments
-  ADD completed_by INT, ADD completed_at TIMESTAMP NULL,
-  ADD FOREIGN KEY (completed_by) REFERENCES users(id);
-  

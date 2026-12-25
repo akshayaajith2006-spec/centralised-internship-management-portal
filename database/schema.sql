@@ -77,3 +77,12 @@ CREATE TABLE certificates (
   FOREIGN KEY (assignment_id) REFERENCES project_assignments(id),
   FOREIGN KEY (issued_by) REFERENCES users(id)
 );
+CREATE TABLE uploaded_documents (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  owner_id INT NOT NULL,
+  storage_key VARCHAR(100) NOT NULL UNIQUE,
+  file_type VARCHAR(50) NOT NULL,
+  size INT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (owner_id) REFERENCES users(id)
+);

@@ -30,5 +30,23 @@ router.patch('/admin/applications/:id', staff, async (req, res) => {
   if (r.affectedRows === 0) return fail(res, 409, 'NOT_PENDING');
   res.json({ success: true });
 });
+router.get('/admin/summary', staff, async (req, res) => {
+  const [rows] = await pool.query('SELECT status, COUNT(*) AS total FROM applications GROUP BY status');
+  res.json({ success: true, data: rows });
+});
 
+router.get('/admin/mentors', staff, async (req, res) => {
+  const [rows] = await pool.query("SELECT id, email FROM users WHERE role='mentor' AND is_active=TRUE");
+  res.json({ success: true, data: rows });
+});
+
+// approved students still waiting for a project
+router.get('/admin/unassigned-students', staff, async (req, res) => {
+  const [rows] = await pool.query(
+    `SELECT a.student_id, p.name, a.area_of_interest FROM applications a
+     JOIN student_profiles p ON p.user_id = a.student_id
+     LEFT JOIN project_assignments pa ON pa.student_id = a.student_id
+     WHERE a.status='approved' AND pa.id IS NULL`);
+  res.json({ success: true, data: rows });
+});
 module.exports = router;

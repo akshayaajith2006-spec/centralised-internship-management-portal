@@ -19,6 +19,19 @@ app.use(session({
     maxAge: 60 * 60 * 1000,
   },
 }));
+app.use((req, res, next) => {
+  const before = req.session.userId;
+  if (req.method !== 'GET') {
+    res.on('finish', () => {
+      const actor = before || req.session?.userId;
+      if (!actor) return;
+      pool.execute('INSERT INTO audit_logs (actor_id, action, outcome) VALUES (?,?,?)',
+        [actor, `${req.method} ${req.originalUrl}`.slice(0, 255), res.statusCode])
+        .catch((e) => console.error(e.code));
+    });
+  }
+  next();
+});
 
 app.use(['/api/auth/login', '/api/auth/register'],
   rateLimit({ windowMs: 15 * 60 * 1000, limit: 10 }));   

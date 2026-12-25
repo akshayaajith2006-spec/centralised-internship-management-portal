@@ -49,3 +49,12 @@ Login and register: 10 attempts per 15 minutes.
 - GET /api/documents ; GET /api/documents/:id/download (student, staff)
 - GET /api/certificates/:id/download (student, staff)
 - GET /api/certificates/verify/:token (public)
+## Admin only
+- GET /api/admin/users
+- PATCH /api/admin/users/:id {role, is_active}
+
+## Milestones
+- GET /api/assignments/:id/milestones (assigned student and mentor, staff)
+- POST /api/assignments/:id/milestones {title, due_date} (assigned mentor, staff)
+- POST /api/assignments/:id/milestones/:milestoneId/done (assigned mentor, staff)
+- Completion is blocked until every milestone is done.

@@ -98,3 +98,11 @@ CREATE TABLE sessions (
   expires INT UNSIGNED NOT NULL,
   data MEDIUMTEXT COLLATE utf8mb4_bin
 );
+CREATE TABLE milestones (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  assignment_id INT NOT NULL,
+  title VARCHAR(150) NOT NULL,
+  due_date DATE NOT NULL,
+  done_at TIMESTAMP NULL,
+  FOREIGN KEY (assignment_id) REFERENCES project_assignments(id)
+);

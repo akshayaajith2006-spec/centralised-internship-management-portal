@@ -46,13 +46,14 @@ router.post('/assignments/:id/feedback', requireRole('mentor'), async (req, res)
 
 // coordinator verifies: mentor recommended it and every update has feedback
 router.post('/assignments/:id/complete', requireRole('coordinator', 'admin'), async (req, res) => {
+  const id = req.params.id;
   const [r] = await pool.execute(
     `UPDATE project_assignments SET status='completed', completed_by=?, completed_at=NOW()
-     WHERE id=? AND status='submitted_for_review' AND NOT EXISTS
-       (SELECT 1 FROM progress_updates WHERE assignment_id=? AND mentor_feedback IS NULL)`,
-    [req.session.userId, req.params.id, req.params.id]);
+     WHERE id=? AND status='submitted_for_review'
+     AND NOT EXISTS (SELECT 1 FROM progress_updates WHERE assignment_id=? AND mentor_feedback IS NULL)
+     AND NOT EXISTS (SELECT 1 FROM milestones WHERE assignment_id=? AND done_at IS NULL)`,
+    [req.session.userId, id, id, id]);
   if (!r.affectedRows) return fail(res, 409, 'NOT_ELIGIBLE');
   res.json({ success: true });
 });
-
 module.exports = router;

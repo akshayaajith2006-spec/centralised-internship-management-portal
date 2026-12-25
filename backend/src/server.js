@@ -115,4 +115,5 @@ app.post('/api/auth/logout', (req, res) => {
 
 
 app.use('/api', require('./student'));
+app.use('/api', require('./admin'));
 app.listen(process.env.PORT, () => console.log('Server running'));

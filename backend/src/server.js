@@ -9,6 +9,7 @@ const { rateLimit } = require('express-rate-limit');
 const app = express();
 app.use(express.json());
 const allowedOrigins = ['http://localhost:5000', 'http://localhost:5173'];
+app.use(require('cors')({ origin: allowedOrigins, credentials: true }));
 
 app.use((req, res, next) => {
   const origin = req.get('origin');

@@ -117,4 +117,9 @@ app.post('/api/auth/logout', (req, res) => {
 app.use('/api', require('./student'));
 app.use('/api', require('./admin'));
 app.use('/api', require('./projects'));
+app.use('/api', require('./progress'));
+app.use((error, req, res, next) => {
+  console.error(error);
+  res.status(error.status || 500).json({ success: false, error: { code: 'SERVER_ERROR' } });
+});
 app.listen(process.env.PORT, () => console.log('Server running'));

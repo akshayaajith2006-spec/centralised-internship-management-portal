@@ -73,3 +73,30 @@ CREATE TABLE project_assignments (
   FOREIGN KEY (mentor_id) REFERENCES users(id),
   FOREIGN KEY (assigned_by) REFERENCES users(id)
 );
+CREATE TABLE progress_updates (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  assignment_id INT NOT NULL,
+  progress_text VARCHAR(2000) NOT NULL,
+  submitted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  mentor_feedback VARCHAR(2000),
+  feedback_at TIMESTAMP NULL,
+  FOREIGN KEY (assignment_id) REFERENCES project_assignments(id)
+);
+
+ALTER TABLE project_assignments
+  ADD completed_by INT, ADD completed_at TIMESTAMP NULL,
+  ADD FOREIGN KEY (completed_by) REFERENCES users(id);
+  CREATE TABLE progress_updates (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  assignment_id INT NOT NULL,
+  progress_text VARCHAR(2000) NOT NULL,
+  submitted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  mentor_feedback VARCHAR(2000),
+  feedback_at TIMESTAMP NULL,
+  FOREIGN KEY (assignment_id) REFERENCES project_assignments(id)
+);
+
+ALTER TABLE project_assignments
+  ADD completed_by INT, ADD completed_at TIMESTAMP NULL,
+  ADD FOREIGN KEY (completed_by) REFERENCES users(id);
+  

@@ -118,6 +118,7 @@ app.use('/api', require('./student'));
 app.use('/api', require('./admin'));
 app.use('/api', require('./projects'));
 app.use('/api', require('./progress'));
+app.use('/api', require('./certificates'));
 app.use((error, req, res, next) => {
   console.error(error);
   res.status(error.status || 500).json({ success: false, error: { code: 'SERVER_ERROR' } });

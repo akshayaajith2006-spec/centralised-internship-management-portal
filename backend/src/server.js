@@ -19,7 +19,7 @@ app.use((req, res, next) => {
 });
 
 app.use(session({
-  store: new MySQLStore({}, pool),
+  store: new MySQLStore({ createDatabaseTable: false }, pool),
   secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,

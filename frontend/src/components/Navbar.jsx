@@ -3,38 +3,25 @@ import { Link } from 'react-router-dom'
 
 function Navbar() {
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-      <div className="container-fluid">
+    <nav className="nextern-dashboard-navbar">
+      <div className="nextern-navbar-brand">
+        <Link to="/">
+          <span className="brand-leaf">✦</span>
+          NEXTERN<span className="brand-dot">.</span>
+        </Link>
+        <span className="brand-subtitle">
+          Internship Management Portal
+        </span>
+      </div>
 
-        <Link className="navbar-brand fw-bold" to="/">
-          Internship Portal
+      <div className="nextern-navbar-actions">
+        <Link to="/login" className="navbar-login">
+          Login
         </Link>
 
-        <button
-          className="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarContent"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
-
-        <div className="collapse navbar-collapse" id="navbarContent">
-          <ul className="navbar-nav ms-auto">
-            <li className="nav-item">
-              <Link className="nav-link" to="/login">
-                Login
-              </Link>
-            </li>
-
-            <li className="nav-item">
-              <Link className="nav-link" to="/register">
-                Register
-              </Link>
-            </li>
-          </ul>
-        </div>
-
+        <Link to="/register" className="navbar-register">
+          Register
+        </Link>
       </div>
     </nav>
   )

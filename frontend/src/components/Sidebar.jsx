@@ -1,5 +1,6 @@
 
 import { NavLink } from 'react-router-dom'
+
 import {
   FaHome,
   FaFileAlt,
@@ -39,24 +40,40 @@ function Sidebar({ role }) {
     ],
   }
 
-  return (
-    <aside className="sidebar p-3">
-      <h5 className="text-white mb-4">Menu</h5>
+  const roleName = role
+    ? role.charAt(0).toUpperCase() + role.slice(1)
+    : 'User'
 
-      {menus[role]?.map((item) => (
-        <NavLink
-          key={item.path}
-          to={item.path}
-          className={({ isActive }) =>
-            `d-flex align-items-center gap-2 text-white p-3 mb-2 rounded ${
-              isActive ? 'bg-primary' : 'text-decoration-none'
-            }`
-          }
-        >
-          {item.icon}
-          <span>{item.name}</span>
-        </NavLink>
-      ))}
+  return (
+    <aside className="nextern-sidebar">
+
+      <div className="sidebar-heading">
+        <span className="sidebar-menu-label">WORKSPACE</span>
+        <h5>{roleName} Menu</h5>
+      </div>
+
+      <div className="sidebar-links">
+        {menus[role]?.map((item) => (
+          <NavLink
+            key={item.path}
+            to={item.path}
+            end
+            className={({ isActive }) =>
+              `nextern-sidebar-link ${isActive ? 'active' : ''}`
+            }
+          >
+            <span className="sidebar-icon">{item.icon}</span>
+            <span>{item.name}</span>
+          </NavLink>
+        ))}
+      </div>
+
+      <div className="sidebar-bottom">
+        <div className="sidebar-decoration">✦</div>
+        <p>Learn. Explore. Evolve.</p>
+        <span>NEXTERN Portal</span>
+      </div>
+
     </aside>
   )
 }

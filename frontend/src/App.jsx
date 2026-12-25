@@ -1,5 +1,5 @@
 
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom'
 
 import MainLayout from './layouts/MainLayout'
 import AdminLayout from './layouts/AdminLayout'
@@ -32,9 +32,108 @@ import ProtectedRoute from './components/ProtectedRoute'
 
 function Home() {
   return (
-    <div className="text-center mt-5">
-      <h2 className="text-primary">Welcome!</h2>
-      <p className="lead">Centralised Internship Management Portal</p>
+    <div className="nextern-home">
+
+      {/* Hero Section */}
+      <section className="nextern-hero">
+        <div className="hero-content">
+          <span className="hero-label">YOUR CAREER JOURNEY STARTS HERE</span>
+
+          <h1>
+            Welcome to <span>NEXTERN</span>
+          </h1>
+
+          <div className="hero-divider"></div>
+
+          <p>
+            A centralized platform to manage internships,
+            projects and student progress.
+          </p>
+
+          <div className="hero-buttons">
+            <Link to="/register" className="btn-sage">
+              Get Started
+            </Link>
+
+            <Link to="/login" className="btn-outline-sage">
+              Explore Portal
+            </Link>
+          </div>
+        </div>
+
+        <div className="hero-visual">
+          <div className="hero-decoration">
+            <span className="decoration-circle"></span>
+            <span className="decoration-leaf">✦</span>
+            <div className="hero-message">
+              <span>Learn.</span>
+              <span>Explore.</span>
+              <strong>Evolve.</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="nextern-features" id="features">
+        <div className="section-heading">
+          <span>WHAT YOU CAN DO</span>
+          <h2>Everything in one place</h2>
+          <p>Manage your internship journey with ease.</p>
+        </div>
+
+        <div className="feature-grid">
+
+          <div className="feature-card sage-card">
+            <div className="feature-icon">▣</div>
+            <h3>Discover Opportunities</h3>
+            <p>Find and apply for relevant internship opportunities.</p>
+          </div>
+
+          <div className="feature-card pink-card">
+            <div className="feature-icon">◇</div>
+            <h3>Manage Projects</h3>
+            <p>Work on assigned projects and submit your updates.</p>
+          </div>
+
+          <div className="feature-card sage-card">
+            <div className="feature-icon">▥</div>
+            <h3>Track Progress</h3>
+            <p>Monitor your internship and project progress.</p>
+          </div>
+
+          <div className="feature-card pink-card">
+            <div className="feature-icon">☆</div>
+            <h3>Earn Certificates</h3>
+            <p>Access your certificates after successful completion.</p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="nextern-about" id="about">
+        <div>
+          <span className="about-label">ABOUT NEXTERN</span>
+          <h2>Your journey. Your skills. Your next opportunity.</h2>
+        </div>
+
+        <p>
+          NEXTERN brings students, mentors and administrators
+          together through one organized internship management
+          platform.
+        </p>
+      </section>
+
+      {/* Call to Action */}
+      <section className="nextern-cta">
+        <h2>Ready to begin your journey?</h2>
+        <p>Take the next step towards building your future.</p>
+        <Link to="/register" className="btn-sage">
+          Join NEXTERN
+        </Link>
+      </section>
+
     </div>
   )
 }

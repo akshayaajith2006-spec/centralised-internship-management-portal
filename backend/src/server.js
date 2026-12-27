@@ -147,7 +147,7 @@ app.use('/api', require('./certificates'));
 app.use('/api', require('./documents'));
 app.use('/api', require('./manage'));
 app.use((error, req, res, next) => {
-  console.error(error);
+  console.error(error.type || error);
   res.status(error.status || 500).json({ success: false, error: { code: 'SERVER_ERROR' } });
 });
 app.listen(process.env.PORT, () => console.log('Server running'));

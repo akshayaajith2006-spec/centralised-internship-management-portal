@@ -74,7 +74,7 @@ router.post('/projects/:id/assignments', staff, async (req, res) => {
   }
 });
 
-const view = `SELECT a.id, a.student_id, a.status, p.title, p.description, p.start_date, p.end_date,
+const view = `SELECT a.id, a.student_id, (SELECT name FROM student_profiles WHERE user_id = a.student_id) AS student, a.status, p.title, p.description, p.start_date, p.end_date,
   m.email AS mentor_email FROM project_assignments a
   JOIN projects p ON p.id = a.project_id JOIN users m ON m.id = a.mentor_id`;
 

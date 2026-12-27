@@ -87,5 +87,15 @@ router.get('/mentor/assignments', requireRole('mentor'), async (req, res) => {
   const [rows] = await pool.execute(`${view} WHERE a.mentor_id = ?`, [req.session.userId]);
   res.json({ success: true, data: rows });
 });
-
+router.get('/admin/assignments', staff, async (req, res) => {
+  const [rows] = await pool.query(
+    `SELECT a.id, a.student_id, s.name AS student_name, a.status, p.title, m.email AS mentor_email,
+       c.id AS certificate_id, c.certificate_number, c.revoked_at
+     FROM project_assignments a
+     JOIN projects p ON p.id = a.project_id JOIN users m ON m.id = a.mentor_id
+     LEFT JOIN student_profiles s ON s.user_id = a.student_id
+     LEFT JOIN certificates c ON c.assignment_id = a.id
+     ORDER BY a.id`);
+  res.json({ success: true, data: rows });
+});
 module.exports = router;

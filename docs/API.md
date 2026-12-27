@@ -62,7 +62,7 @@ Register does not save a name. Save it with PATCH /students/me.
 | POST /projects | title (150), description (2000), capacity (number 1 to 1000), start_date, end_date (YYYY-MM-DD), active (true/false) | id (201) | |
 | PUT /projects/:id | all the fields above | (success only) | 404 NOT_FOUND |
 | POST /projects/:id/assignments | student_id, mentor_id (numbers) | id (201) | 409 NOT_ELIGIBLE, PROJECT_FULL, ALREADY_ASSIGNED |
-| POST /assignments/:id/complete | | (success only) | 409 NOT_ELIGIBLE |
+| POST /assignments/:id/complete | | (success only) | 409 NOT_ELIGIBLE, NOT_STARTED |
 | POST /assignments/:id/certificate | | id, certificate_number (201) | 409 NOT_COMPLETED, ALREADY_ISSUED |
 | POST /certificates/:id/revoke | | (success only) | 409 NOT_ACTIVE |
 

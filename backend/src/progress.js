@@ -47,6 +47,11 @@ router.post('/assignments/:id/feedback', requireRole('mentor'), async (req, res)
 // coordinator verifies: mentor recommended it and every update has feedback
 router.post('/assignments/:id/complete', requireRole('coordinator', 'admin'), async (req, res) => {
   const id = req.params.id;
+  // a project cannot be completed before its start date
+  const [[early]] = await pool.execute(
+    `SELECT a.id FROM project_assignments a JOIN projects p ON p.id = a.project_id
+     WHERE a.id = ? AND p.start_date > CURDATE()`, [id]);
+  if (early) return fail(res, 409, 'NOT_STARTED');
   const [r] = await pool.execute(
     `UPDATE project_assignments SET status='completed', completed_by=?, completed_at=NOW()
      WHERE id=? AND status='submitted_for_review'

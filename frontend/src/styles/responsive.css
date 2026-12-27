@@ -1,0 +1,26 @@
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-width: 100%;
+    min-height: auto;
+  }
+
+  .dashboard-content {
+    padding: 15px !important;
+    min-width: 0;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .dashboard-content .card {
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+}

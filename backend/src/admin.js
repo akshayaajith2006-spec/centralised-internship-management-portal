@@ -49,4 +49,13 @@ router.get('/admin/unassigned-students', staff, async (req, res) => {
      WHERE a.status='approved' AND pa.id IS NULL`);
   res.json({ success: true, data: rows });
 });
+router.get('/admin/assignments', staff, async (req, res) => {
+  const [rows] = await pool.query(
+    `SELECT a.id, a.status, s.name AS student, p.title AS project, m.email AS mentor
+     FROM project_assignments a
+     JOIN student_profiles s ON s.user_id = a.student_id
+     JOIN projects p ON p.id = a.project_id
+     JOIN users m ON m.id = a.mentor_id ORDER BY a.id`);
+  res.json({ success: true, data: rows });
+});
 module.exports = router;

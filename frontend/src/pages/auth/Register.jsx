@@ -1,9 +1,11 @@
 
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
 
 function Register() {
   const navigate = useNavigate()
+  const { register, loading } = useAuth()
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -30,42 +32,36 @@ function Register() {
     setSuccess('')
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     setError('')
     setSuccess('')
 
-    // Full name validation
     if (!/^[A-Za-z\s.]+$/.test(formData.fullName.trim())) {
       setError('Please enter a valid full name.')
       return
     }
 
-    // Email validation
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       setError('Please enter a valid email address.')
       return
     }
 
-    // Phone validation
     if (!/^[6-9]\d{9}$/.test(formData.phone)) {
       setError('Enter a valid 10-digit Indian phone number.')
       return
     }
 
-    // Department validation
     if (!formData.department.trim()) {
       setError('Please enter your department.')
       return
     }
 
-    // Academic year validation
     if (!formData.year) {
       setError('Please select your academic year.')
       return
     }
 
-    // Password validation
     if (formData.password.length < 8) {
       setError('Password must contain at least 8 characters.')
       return
@@ -86,16 +82,30 @@ function Register() {
       return
     }
 
-    // Confirm password
     if (formData.password !== formData.confirmPassword) {
       setError('Passwords do not match.')
       return
     }
 
-    setSuccess('Registration form validated successfully!')
+    try {
+      const response = await register({
+        name: formData.fullName.trim(),
+        email: formData.email.trim(),
+        password: formData.password,
+      })
 
-    alert('Registration form completed! Backend connection is pending.')
-    navigate('/login')
+      if (response?.success === false) {
+        throw new Error('Registration failed. Please try again.')
+      }
+
+      setSuccess('Account created successfully! Please login.')
+
+      setTimeout(() => {
+        navigate('/login')
+      }, 1200)
+    } catch (err) {
+      setError(err.message || 'Registration failed. Please try again.')
+    }
   }
 
   return (
@@ -218,8 +228,12 @@ function Register() {
             />
           </div>
 
-          <button type="submit" className="btn btn-primary w-100">
-            Create Account
+          <button
+            type="submit"
+            className="btn btn-primary w-100"
+            disabled={loading}
+          >
+            {loading ? 'Creating Account...' : 'Create Account'}
           </button>
         </form>
 

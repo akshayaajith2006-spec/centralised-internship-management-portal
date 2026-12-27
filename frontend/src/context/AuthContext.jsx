@@ -1,12 +1,21 @@
 
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useState, useEffect } from 'react'
 import { authService } from '../services/authService'
+import { api } from '../services/api'
 
 const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
+
+  // Restore login session after refresh
+  useEffect(() => {
+    api.get('/auth/me')
+      .then((res) => setUser(res.data))
+      .catch(() => setUser(null))
+      .finally(() => setLoading(false))
+  }, [])
 
   // Backend login
   const login = async (credentials) => {
@@ -24,8 +33,7 @@ export function AuthProvider({ children }) {
       }
 
       const authenticatedUser = {
-        id: response.data.id,
-        role: response.data.role,
+        ...response.data,
         email: credentials.email,
       }
 

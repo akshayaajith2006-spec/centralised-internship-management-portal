@@ -15,7 +15,11 @@ async function apiRequest(endpoint, options = {}) {
   const data = await response.json().catch(() => ({}))
 
   if (!response.ok) {
-    throw new Error(data.message || 'Request failed')
+    throw new Error(
+      data.error?.message ||
+      data.error?.code ||
+      'Request failed'
+    )
   }
 
   return data
@@ -33,6 +37,12 @@ export const api = {
   put: (endpoint, body) =>
     apiRequest(endpoint, {
       method: 'PUT',
+      body: JSON.stringify(body),
+    }),
+
+  patch: (endpoint, body) =>
+    apiRequest(endpoint, {
+      method: 'PATCH',
       body: JSON.stringify(body),
     }),
 

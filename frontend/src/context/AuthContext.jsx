@@ -1,5 +1,6 @@
 
 import { createContext, useContext, useState } from 'react'
+import { authService } from '../services/authService'
 
 const AuthContext = createContext(null)
 
@@ -7,7 +8,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(false)
 
-  // Temporary frontend demo login
+  // Backend login
   const login = async (credentials) => {
     setLoading(true)
 
@@ -16,31 +17,51 @@ export function AuthProvider({ children }) {
         throw new Error('Email and password are required.')
       }
 
-      const demoUser = {
-        email: credentials.email,
-        name: credentials.email.split('@')[0],
-        role: credentials.role || 'student',
+      const response = await authService.login(credentials)
+
+      if (!response.success || !response.data) {
+        throw new Error('Login failed. Please try again.')
       }
 
-      setUser(demoUser)
+      const authenticatedUser = {
+        id: response.data.id,
+        role: response.data.role,
+        email: credentials.email,
+      }
 
-      return { user: demoUser }
+      setUser(authenticatedUser)
+
+      return { user: authenticatedUser }
     } finally {
       setLoading(false)
     }
   }
 
-  // Temporary demo registration
+  // Backend registration
   const register = async (userData) => {
-    return {
-      message: 'Demo registration completed.',
-      user: userData,
+    setLoading(true)
+
+    try {
+      return await authService.register({
+        name: userData.name,
+        email: userData.email,
+        password: userData.password,
+      })
+    } finally {
+      setLoading(false)
     }
   }
 
-  // Logout
+  // Backend logout
   const logout = async () => {
-    setUser(null)
+    setLoading(true)
+
+    try {
+      await authService.logout()
+    } finally {
+      setUser(null)
+      setLoading(false)
+    }
   }
 
   return (

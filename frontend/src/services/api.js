@@ -3,12 +3,19 @@ const API_BASE_URL =
   import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 async function apiRequest(endpoint, options = {}) {
+  const isFormData = options.body instanceof FormData
+
+  const headers = {
+    ...options.headers,
+  }
+
+  if (!isFormData) {
+    headers['Content-Type'] = 'application/json'
+  }
+
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
+    headers,
     credentials: 'include',
   })
 
@@ -25,25 +32,28 @@ async function apiRequest(endpoint, options = {}) {
   return data
 }
 
+const prepareBody = (body) =>
+  body instanceof FormData ? body : JSON.stringify(body)
+
 export const api = {
   get: (endpoint) => apiRequest(endpoint),
 
   post: (endpoint, body) =>
     apiRequest(endpoint, {
       method: 'POST',
-      body: JSON.stringify(body),
+      body: prepareBody(body),
     }),
 
   put: (endpoint, body) =>
     apiRequest(endpoint, {
       method: 'PUT',
-      body: JSON.stringify(body),
+      body: prepareBody(body),
     }),
 
   patch: (endpoint, body) =>
     apiRequest(endpoint, {
       method: 'PATCH',
-      body: JSON.stringify(body),
+      body: prepareBody(body),
     }),
 
   delete: (endpoint) =>

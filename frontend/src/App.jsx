@@ -11,6 +11,7 @@ import Register from './pages/auth/Register'
 
 import AdminDashboard from './pages/admin/AdminDashboard'
 import Applications from './pages/admin/Applications'
+import Profile from './pages/student/Profile'
 import Projects from './pages/admin/Projects'
 import Assignments from './pages/admin/Assignments'
 import Students from './pages/admin/students'
@@ -22,6 +23,7 @@ import Application from './pages/student/Application'
 import Project from './pages/student/Project'
 import Progress from './pages/student/Progress'
 import Certificate from './pages/student/Certificate'
+import Documents from './pages/student/Documents'
 
 import MentorDashboard from './pages/mentor/MentorDashboard'
 import Reviews from './pages/mentor/Reviews'
@@ -29,6 +31,7 @@ import MentorStudents from './pages/mentor/Students'
 import MentorProjects from './pages/mentor/Projects'
 
 import ProtectedRoute from './components/ProtectedRoute'
+
 
 function Home() {
   return (
@@ -168,6 +171,8 @@ function App() {
             <Route path="project" element={<Project />} />
             <Route path="progress" element={<Progress />} />
             <Route path="certificate" element={<Certificate />} />
+            <Route path="profile" element={<Profile />} />
+            <Route path="documents" element={<Documents />} />
           </Route>
         </Route>
 

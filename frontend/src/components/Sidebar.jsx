@@ -2,8 +2,10 @@
 import { NavLink } from 'react-router-dom'
 
 import {
+  FaUser,
   FaHome,
   FaFileAlt,
+  FaFilePdf,
   FaProjectDiagram,
   FaTasks,
   FaUsers,
@@ -26,7 +28,9 @@ function Sidebar({ role }) {
 
     student: [
       { name: 'Dashboard', path: '/student/dashboard', icon: <FaHome /> },
+      { name: 'Profile', path: '/student/profile', icon: <FaUser /> },
       { name: 'Application', path: '/student/application', icon: <FaFileAlt /> },
+      { name: 'Documents', path: '/student/documents', icon: <FaFilePdf /> },
       { name: 'Project', path: '/student/project', icon: <FaProjectDiagram /> },
       { name: 'Progress', path: '/student/progress', icon: <FaTasks /> },
       { name: 'Certificate', path: '/student/certificate', icon: <FaCertificate /> },
@@ -46,7 +50,6 @@ function Sidebar({ role }) {
 
   return (
     <aside className="nextern-sidebar">
-
       <div className="sidebar-heading">
         <span className="sidebar-menu-label">WORKSPACE</span>
         <h5>{roleName} Menu</h5>
@@ -73,7 +76,6 @@ function Sidebar({ role }) {
         <p>Learn. Explore. Evolve.</p>
         <span>NEXTERN Portal</span>
       </div>
-
     </aside>
   )
 }

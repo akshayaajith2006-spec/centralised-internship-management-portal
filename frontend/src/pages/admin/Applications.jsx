@@ -1,98 +1,162 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { api } from '../../services/api'
 
 function Applications() {
-  const [applications, setApplications] = useState([
-    { id: 1, name: 'Arun Kumar', email: 'arun@gmail.com', department: 'Computer Science', status: 'Pending' },
-    { id: 2, name: 'Anjali S', email: 'anjali@gmail.com', department: 'Electronics', status: 'Pending' },
-    { id: 3, name: 'Rahul P', email: 'rahul@gmail.com', department: 'Computer Science', status: 'Approved' },
-    { id: 4, name: 'Meera K', email: 'meera@gmail.com', department: 'Mechanical', status: 'Rejected' },
-  ])
+  const [applications, setApplications] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [updatingId, setUpdatingId] = useState(null)
 
-  function updateStatus(id, status) {
-    setApplications(previous =>
-      previous.map(app =>
-        app.id === id ? { ...app, status } : app
-      )
-    )
+  const loadApplications = async () => {
+    try {
+      setError('')
+      const response = await api.get('/admin/applications?page=1')
+      setApplications(response.data || [])
+    } catch (err) {
+      setError(err.message || 'Unable to load applications.')
+    } finally {
+      setLoading(false)
+    }
   }
+
+  useEffect(() => {
+    loadApplications()
+  }, [])
+
+  const updateStatus = async (id, status) => {
+    let reason = ''
+
+    if (status === 'rejected') {
+      reason = window.prompt('Enter the reason for rejection:')
+
+      if (!reason || !reason.trim()) {
+        return
+      }
+    }
+
+    try {
+      setUpdatingId(id)
+      setError('')
+
+      await api.patch(`/admin/applications/${id}`, {
+        status,
+        ...(status === 'rejected' && { reason: reason.trim() }),
+      })
+
+      await loadApplications()
+    } catch (err) {
+      setError(err.message || 'Unable to update application.')
+    } finally {
+      setUpdatingId(null)
+    }
+  }
+
+  const pending = applications.filter(
+    app => app.status?.toLowerCase() === 'pending'
+  ).length
+
+  const approved = applications.filter(
+    app => app.status?.toLowerCase() === 'approved'
+  ).length
+
+  const rejected = applications.filter(
+    app => app.status?.toLowerCase() === 'rejected'
+  ).length
 
   return (
     <div>
       <h2 className="mb-4">Application Management</h2>
 
+      {error && <div className="alert alert-danger">{error}</div>}
+
       <div className="row g-3 mb-4">
-        {['All', 'Pending', 'Approved', 'Rejected'].map(status => (
-          <div className="col-6 col-md-3" key={status}>
-            <div className="card shadow-sm p-3">
-              <h6>{status} Applications</h6>
-              <h3>
-                {status === 'All'
-                  ? applications.length
-                  : applications.filter(a => a.status === status).length}
-              </h3>
+        {[
+          { title: 'All Applications', count: applications.length },
+          { title: 'Pending', count: pending },
+          { title: 'Approved', count: approved },
+          { title: 'Rejected', count: rejected },
+        ].map(item => (
+          <div className="col-6 col-md-3" key={item.title}>
+            <div className="card shadow-sm border-0 p-3">
+              <h6>{item.title}</h6>
+              <h3>{item.count}</h3>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="card shadow-sm">
+      <div className="card shadow-sm border-0">
         <div className="card-body">
           <h5 className="mb-3">Student Applications</h5>
 
-          <div className="table-responsive">
-            <table className="table table-hover align-middle">
-              <thead className="table-light">
-                <tr>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Department</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {applications.map(app => (
-                  <tr key={app.id}>
-                    <td>{app.name}</td>
-                    <td>{app.email}</td>
-                    <td>{app.department}</td>
-                    <td>
-                      <span className={`badge ${
-                        app.status === 'Approved'
-                          ? 'bg-success'
-                          : app.status === 'Rejected'
-                          ? 'bg-danger'
-                          : 'bg-warning text-dark'
-                      }`}>
-                        {app.status}
-                      </span>
-                    </td>
-                    <td>
-                      {app.status === 'Pending' && (
-                        <>
-                          <button
-                            className="btn btn-sm btn-success me-2"
-                            onClick={() => updateStatus(app.id, 'Approved')}
-                          >
-                            Approve
-                          </button>
-
-                          <button
-                            className="btn btn-sm btn-danger"
-                            onClick={() => updateStatus(app.id, 'Rejected')}
-                          >
-                            Reject
-                          </button>
-                        </>
-                      )}
-                    </td>
+          {loading ? (
+            <p>Loading applications...</p>
+          ) : applications.length === 0 ? (
+            <p className="text-muted">No applications found.</p>
+          ) : (
+            <div className="table-responsive">
+              <table className="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Application ID</th>
+                    <th>Internship Domain</th>
+                    <th>Statement</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                    <th>Action</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+
+                <tbody>
+                  {applications.map(app => (
+                    <tr key={app.id}>
+                      <td>{app.id}</td>
+                      <td>{app.area_of_interest}</td>
+                      <td>{app.statement}</td>
+                      <td>
+                        {app.submitted_at
+                          ? new Date(app.submitted_at).toLocaleDateString()
+                          : '—'}
+                      </td>
+                      <td>
+                        <span className={`badge ${
+                          app.status?.toLowerCase() === 'approved'
+                            ? 'bg-success'
+                            : app.status?.toLowerCase() === 'rejected'
+                            ? 'bg-danger'
+                            : 'bg-warning text-dark'
+                        }`}>
+                          {app.status || 'Pending'}
+                        </span>
+                      </td>
+                      <td>
+                        {app.status?.toLowerCase() === 'pending' && (
+                          <>
+                            <button
+                              className="btn btn-sm btn-success me-2"
+                              disabled={updatingId === app.id}
+                              onClick={() => updateStatus(app.id, 'approved')}
+                            >
+                              Approve
+                            </button>
+
+                            <button
+                              className="btn btn-sm btn-danger"
+                              disabled={updatingId === app.id}
+                              onClick={() => updateStatus(app.id, 'rejected')}
+                            >
+                              Reject
+                            </button>
+                          </>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </div>
     </div>

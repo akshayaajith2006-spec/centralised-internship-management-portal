@@ -53,7 +53,7 @@ function Applications() {
   }
 
   const pending = applications.filter(
-    app => app.status?.toLowerCase() === 'pending'
+    app => ['submitted', 'under_review'].includes(app.status)
   ).length
 
   const approved = applications.filter(
@@ -131,7 +131,7 @@ function Applications() {
                         </span>
                       </td>
                       <td>
-                        {app.status?.toLowerCase() === 'pending' && (
+                        {['submitted', 'under_review'].includes(app.status) && (
                           <>
                             <button
                               className="btn btn-sm btn-success me-2"

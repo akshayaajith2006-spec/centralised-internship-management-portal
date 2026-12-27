@@ -1,51 +1,50 @@
+import { api } from '../../services/api'
+import { useEffect, useState } from 'react'
 
-function Projects() {
-  const projects = [
-    {
-      id: 1,
-      name: 'Web Development',
-      student: 'Arun Kumar',
-      duration: '30 Days',
-      status: 'Ongoing',
-    },
-    {
-      id: 2,
-      name: 'Cyber Security',
-      student: 'Anjali S',
-      duration: '45 Days',
-      status: 'Ongoing',
-    },
-    {
-      id: 3,
-      name: 'Data Science',
-      student: 'Rahul P',
-      duration: '30 Days',
-      status: 'Ongoing',
-    },
-  ]
+function getDuration(start, end) {
+  const days = Math.round((new Date(end) - new Date(start)) / 86400000) + 1
+  return days > 0 ? `${days} Days` : '-'
+}
+
+function Students() {
+  const [students, setStudents] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    api
+      .get('/mentor/assignments')
+      .then((response) => setStudents(response.data || []))
+      .catch((err) => setError(err.message || 'Unable to load students.'))
+      .finally(() => setLoading(false))
+  }, [])
 
   return (
     <div>
-      <h2 className="mb-4">My Projects</h2>
+      <h2 className="mb-4">My Students</h2>
+
+      {error && <div className="alert alert-danger">{error}</div>}
+      {loading && <p className="text-muted">Loading...</p>}
+      {!loading && !error && students.length === 0 && (
+        <p className="text-muted">No students assigned yet.</p>
+      )}
 
       <div className="row g-3">
-        {projects.map((project) => (
-          <div className="col-md-6 col-lg-4" key={project.id}>
+        {students.map((item) => (
+          <div className="col-md-6 col-lg-4" key={item.id}>
             <div className="card shadow-sm border-0 h-100">
               <div className="card-body">
-                <h5 className="text-primary">{project.name}</h5>
+                <h5 className="text-primary">{item.student || 'Name not added'}</h5>
 
                 <p className="mb-2">
-                  <strong>Student:</strong> {project.student}
+                  <strong>Project:</strong> {item.title}
                 </p>
 
                 <p className="mb-2">
-                  <strong>Duration:</strong> {project.duration}
+                  <strong>Duration:</strong> {getDuration(item.start_date, item.end_date)}
                 </p>
 
-                <span className="badge bg-success">
-                  {project.status}
-                </span>
+                <span className="badge bg-success">{item.status}</span>
               </div>
             </div>
           </div>
@@ -55,4 +54,4 @@ function Projects() {
   )
 }
 
-export default Projects
+export default Students

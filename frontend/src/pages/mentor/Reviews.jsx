@@ -1,82 +1,89 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { api } from '../../services/api'
 
 function Reviews() {
-  const [reviews, setReviews] = useState([
-    {
-      id: 1,
-      student: 'Arun Kumar',
-      milestone: 'Frontend Development',
-      progress: 60,
-      feedback: '',
-      status: 'Pending',
-    },
-    {
-      id: 2,
-      student: 'Anjali S',
-      milestone: 'Database Design',
-      progress: 40,
-      feedback: '',
-      status: 'Pending',
-    },
-  ])
+  const [items, setItems] = useState([])
+  const [feedback, setFeedback] = useState({})
+  const [recommend, setRecommend] = useState({})
+  const [error, setError] = useState('')
 
-  function updateReview(id, field, value) {
-    setReviews(reviews.map(item =>
-      item.id === id ? { ...item, [field]: value } : item
-    ))
+  const load = async () => {
+    try {
+      const list = (await api.get('/mentor/assignments')).data
+      const full = await Promise.all(list.map(async a => ({
+        ...a,
+        updates: (await api.get(`/assignments/${a.id}/progress`)).data,
+      })))
+      setItems(full)
+    } catch (err) {
+      setError(err.message || 'Unable to load reviews.')
+    }
   }
 
-  function submitReview(id) {
-    setReviews(reviews.map(item =>
-      item.id === id
-        ? { ...item, status: 'Reviewed' }
-        : item
-    ))
+  useEffect(() => {
+    load()
+  }, [])
+
+  const submit = async (assignmentId, updateId) => {
+    try {
+      setError('')
+      await api.post(`/assignments/${assignmentId}/feedback`, {
+        update_id: updateId,
+        feedback: feedback[updateId],
+        recommend_completion: !!recommend[updateId],
+      })
+      await load()
+    } catch (err) {
+      setError(err.message || 'Unable to send feedback.')
+    }
   }
 
   return (
     <div>
       <h2 className="mb-4">Student Progress Reviews</h2>
+      {error && <div className="alert alert-danger">{error}</div>}
+      {items.length === 0 && <p className="text-muted">No students assigned yet.</p>}
 
-      {reviews.map(item => (
-        <div className="card shadow-sm p-4 mb-3" key={item.id}>
-          <h5>{item.student}</h5>
+      {items.map(a => (
+        <div className="card shadow-sm p-4 mb-3" key={a.id}>
+          <h5>{a.student_name || a.student} - {a.title}</h5>
+          <p>Status: {a.status}</p>
+          {a.updates.length === 0 && <p className="text-muted">No progress submitted yet.</p>}
 
-          <p className="mb-1">
-            <strong>Milestone:</strong> {item.milestone}
-          </p>
-
-          <p>
-            <strong>Progress:</strong> {item.progress}%
-          </p>
-
-          <label className="form-label">Mentor Feedback</label>
-
-          <textarea
-            className="form-control mb-3"
-            rows="3"
-            value={item.feedback}
-            onChange={e =>
-              updateReview(item.id, 'feedback', e.target.value)
-            }
-            placeholder="Enter your feedback"
-          />
-
-          <div className="d-flex justify-content-between align-items-center">
-            <span className={`badge ${
-              item.status === 'Reviewed' ? 'bg-success' : 'bg-warning text-dark'
-            }`}>
-              {item.status}
-            </span>
-
-            <button
-              className="btn btn-primary"
-              disabled={!item.feedback.trim() || item.status === 'Reviewed'}
-              onClick={() => submitReview(item.id)}
-            >
-              Submit Review
-            </button>
-          </div>
+          {a.updates.map(u => (
+            <div className="border-top pt-3 mt-2" key={u.id}>
+              <p>{u.progress_text}</p>
+              {u.mentor_feedback ? (
+                <p className="text-success">Your feedback: {u.mentor_feedback}</p>
+              ) : a.status !== 'completed' && (
+                <>
+                  <textarea
+                    className="form-control mb-2"
+                    rows="3"
+                    placeholder="Enter your feedback"
+                    value={feedback[u.id] || ''}
+                    onChange={e => setFeedback({ ...feedback, [u.id]: e.target.value })}
+                  />
+                  <label className="d-block mb-2">
+                    <input
+                      type="checkbox"
+                      className="form-check-input me-2"
+                      checked={!!recommend[u.id]}
+                      onChange={e => setRecommend({ ...recommend, [u.id]: e.target.checked })}
+                    />
+                    Recommend completion
+                  </label>
+                  <button
+                    className="btn btn-primary"
+                    disabled={!feedback[u.id]?.trim()}
+                    onClick={() => submit(a.id, u.id)}
+                  >
+                    Submit Review
+                  </button>
+                </>
+              )}
+            </div>
+          ))}
         </div>
       ))}
     </div>

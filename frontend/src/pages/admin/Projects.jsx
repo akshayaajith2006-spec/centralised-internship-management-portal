@@ -1,111 +1,94 @@
+import { useEffect, useState } from 'react'
+import { api } from '../../services/api'
 
-import { useState } from 'react'
+const empty = { title: '', description: '', capacity: 1, start_date: '', end_date: '' }
+const fields = [
+  ['title', 'Project title', 'text'],
+  ['description', 'Description', 'text'],
+  ['capacity', 'Capacity', 'number'],
+  ['start_date', 'Start date', 'date'],
+  ['end_date', 'End date', 'date'],
+]
+const showDate = value => new Date(value).toLocaleDateString()
 
 function Projects() {
-  const [projects, setProjects] = useState([
-    { id: 1, name: 'Web Development', duration: '30 Days', mentor: 'Anu Thomas', status: 'Active' },
-    { id: 2, name: 'Cyber Security', duration: '45 Days', mentor: 'Rahul Menon', status: 'Active' },
-  ])
+  const [projects, setProjects] = useState([])
+  const [form, setForm] = useState(empty)
+  const [error, setError] = useState('')
 
-  const [name, setName] = useState('')
-  const [duration, setDuration] = useState('30 Days')
-  const [mentor, setMentor] = useState('')
+  const load = async () => {
+    try {
+      const response = await api.get('/projects')
+      setProjects(response.data || [])
+    } catch (err) {
+      setError(err.message || 'Unable to load projects.')
+    }
+  }
 
-  function addProject(e) {
+  useEffect(() => {
+    load()
+  }, [])
+
+  const addProject = async e => {
     e.preventDefault()
-
-    if (!name.trim() || !mentor.trim()) return
-
-    setProjects([
-      ...projects,
-      {
-        id: Date.now(),
-        name,
-        duration,
-        mentor,
-        status: 'Active',
-      },
-    ])
-
-    setName('')
-    setMentor('')
+    try {
+      setError('')
+      await api.post('/projects', { ...form, capacity: Number(form.capacity) })
+      setForm(empty)
+      await load()
+    } catch (err) {
+      setError(err.message || 'Unable to create project.')
+    }
   }
 
   return (
     <div>
       <h2 className="mb-4">Project Management</h2>
+      {error && <div className="alert alert-danger">{error}</div>}
 
-      <div className="card shadow-sm p-4 mb-4">
+      <form className="card shadow-sm p-4 mb-4" onSubmit={addProject}>
         <h5>Create New Project</h5>
-
-        <form onSubmit={addProject}>
-          <div className="row g-3">
-            <div className="col-md-4">
+        <div className="row g-3">
+          {fields.map(([key, label, type]) => (
+            <div className="col-md-4" key={key}>
+              <label className="form-label">{label}</label>
               <input
                 className="form-control"
-                placeholder="Project name"
-                value={name}
-                onChange={e => setName(e.target.value)}
+                type={type}
+                min={type === 'number' ? 1 : undefined}
+                value={form[key]}
+                onChange={e => setForm({ ...form, [key]: e.target.value })}
                 required
               />
             </div>
-
-            <div className="col-md-3">
-              <select
-                className="form-select"
-                value={duration}
-                onChange={e => setDuration(e.target.value)}
-              >
-                <option>30 Days</option>
-                <option>45 Days</option>
-                <option>60 Days</option>
-              </select>
-            </div>
-
-            <div className="col-md-3">
-              <input
-                className="form-control"
-                placeholder="Mentor name"
-                value={mentor}
-                onChange={e => setMentor(e.target.value)}
-                required
-              />
-            </div>
-
-            <div className="col-md-2">
-              <button className="btn btn-primary w-100">
-                Add Project
-              </button>
-            </div>
+          ))}
+          <div className="col-md-4 d-flex align-items-end">
+            <button className="btn btn-primary w-100">Add Project</button>
           </div>
-        </form>
-      </div>
+        </div>
+      </form>
 
       <div className="card shadow-sm p-3">
         <h5 className="mb-3">Available Projects</h5>
-
         <div className="table-responsive">
           <table className="table table-hover">
             <thead className="table-light">
               <tr>
                 <th>Project</th>
-                <th>Duration</th>
-                <th>Mentor</th>
+                <th>Description</th>
+                <th>Capacity</th>
+                <th>Dates</th>
                 <th>Status</th>
               </tr>
             </thead>
-
             <tbody>
-              {projects.map(project => (
-                <tr key={project.id}>
-                  <td>{project.name}</td>
-                  <td>{project.duration}</td>
-                  <td>{project.mentor}</td>
-                  <td>
-                    <span className="badge bg-success">
-                      {project.status}
-                    </span>
-                  </td>
+              {projects.map(p => (
+                <tr key={p.id}>
+                  <td>{p.title}</td>
+                  <td>{p.description}</td>
+                  <td>{p.capacity}</td>
+                  <td>{showDate(p.start_date)} to {showDate(p.end_date)}</td>
+                  <td>{p.active ? 'Active' : 'Archived'}</td>
                 </tr>
               ))}
             </tbody>

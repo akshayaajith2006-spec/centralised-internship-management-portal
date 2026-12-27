@@ -46,7 +46,9 @@ function Login() {
         throw new Error('Unable to log in.')
       }
 
-      navigate(`/${loggedInUser.role}/dashboard`)
+      // coordinators use the same staff pages as admins
+      const area = loggedInUser.role === 'coordinator' ? 'admin' : loggedInUser.role
+      navigate(`/${area}/dashboard`)
     } catch (err) {
       setError(err.message || 'Login failed.')
     }
@@ -116,6 +118,7 @@ function Login() {
                   >
                     <option value="student">Student</option>
                     <option value="mentor">Mentor</option>
+                    <option value="coordinator">Coordinator</option>
                     <option value="admin">Admin</option>
                   </select>
                 </div>

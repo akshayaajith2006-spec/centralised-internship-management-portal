@@ -1,5 +1,6 @@
 
 import { NavLink } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 import {
   FaUser,
@@ -15,6 +16,9 @@ import {
 } from 'react-icons/fa'
 
 function Sidebar({ role }) {
+  const { user } = useAuth()
+  const isCoordinator = user?.role === 'coordinator'
+
   const menus = {
     admin: [
       { name: 'Dashboard', path: '/admin/dashboard', icon: <FaHome /> },
@@ -44,9 +48,15 @@ function Sidebar({ role }) {
     ],
   }
 
-  const roleName = role
-    ? role.charAt(0).toUpperCase() + role.slice(1)
+  const shownRole = isCoordinator ? 'coordinator' : role
+  const roleName = shownRole
+    ? shownRole.charAt(0).toUpperCase() + shownRole.slice(1)
     : 'User'
+
+  // the Students page lists user accounts, which only an admin may see
+  const items = (menus[role] || []).filter(
+    (item) => !(isCoordinator && item.path === '/admin/students')
+  )
 
   return (
     <aside className="nextern-sidebar">
@@ -56,7 +66,7 @@ function Sidebar({ role }) {
       </div>
 
       <div className="sidebar-links">
-        {menus[role]?.map((item) => (
+        {items.map((item) => (
           <NavLink
             key={item.path}
             to={item.path}

@@ -1,6 +1,7 @@
 const router = require('express').Router();
 const pool = require('./db');
 const requireRole = require('./guard');
+const { notify } = require('./notifications');
 
 const staff = requireRole('coordinator', 'admin');
 const fail = (res, status, code) => res.status(status).json({ success: false, error: { code } });
@@ -26,6 +27,7 @@ router.patch('/admin/applications/:id', staff, async (req, res) => {
      WHERE id=? AND status IN ('submitted','under_review')`,
     [status, reason || null, req.session.userId, req.params.id]);
   if (r.affectedRows === 0) return fail(res, 409, 'NOT_PENDING');
+  await notify('applications', req.params.id, `Your internship application was ${status}.`);
   res.json({ success: true });
 });
 

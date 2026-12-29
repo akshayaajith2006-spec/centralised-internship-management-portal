@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext'
 
 import {
   FaUser,
+  FaBell,
   FaHome,
   FaFileAlt,
   FaFilePdf,
@@ -39,6 +40,7 @@ function Sidebar({ role }) {
       { name: 'Project', path: '/student/project', icon: <FaProjectDiagram /> },
       { name: 'Progress', path: '/student/progress', icon: <FaTasks /> },
       { name: 'Certificate', path: '/student/certificate', icon: <FaCertificate /> },
+      { name: 'Notifications', path: '/student/notifications', icon: <FaBell /> },
     ],
 
     mentor: [

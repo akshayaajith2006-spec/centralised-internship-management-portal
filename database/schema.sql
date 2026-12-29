@@ -106,3 +106,11 @@ CREATE TABLE milestones (
   done_at TIMESTAMP NULL,
   FOREIGN KEY (assignment_id) REFERENCES project_assignments(id)
 );
+CREATE TABLE notifications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  message VARCHAR(255) NOT NULL,
+  is_read BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);

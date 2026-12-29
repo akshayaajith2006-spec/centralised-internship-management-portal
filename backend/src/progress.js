@@ -1,6 +1,7 @@
 const router = require('express').Router();
 const pool = require('./db');
 const requireRole = require('./guard');
+const { notify } = require('./notifications');
 
 const fail = (res, status, code) => res.status(status).json({ success: false, error: { code } });
 const text = (v) => typeof v === 'string' && v.trim().length > 0 && v.length <= 2000;
@@ -41,6 +42,9 @@ router.post('/assignments/:id/feedback', requireRole('mentor'), async (req, res)
     [feedback, recommend_completion === true ? 'submitted_for_review' : 'in_progress',
       update_id, req.params.id, req.session.userId]);
   if (!r.affectedRows) return fail(res, 403, 'FORBIDDEN');
+  await notify('project_assignments', req.params.id, recommend_completion === true
+    ? 'Your mentor reviewed your progress and recommended completion.'
+    : 'Your mentor reviewed your progress update.');
   res.json({ success: true });
 });
 
@@ -59,6 +63,7 @@ router.post('/assignments/:id/complete', requireRole('coordinator', 'admin'), as
      AND NOT EXISTS (SELECT 1 FROM milestones WHERE assignment_id=? AND done_at IS NULL)`,
     [req.session.userId, id, id, id]);
   if (!r.affectedRows) return fail(res, 409, 'NOT_ELIGIBLE');
+  await notify('project_assignments', req.params.id, 'Your completion request was checked and approved.');
   res.json({ success: true });
 });
 module.exports = router;

@@ -34,6 +34,7 @@ function Mentors() {
               <tr>
                 <th>ID</th>
                 <th>Email</th>
+                <th>Students</th>
               </tr>
             </thead>
             <tbody>
@@ -41,6 +42,7 @@ function Mentors() {
                 <tr key={mentor.id}>
                   <td>{mentor.id}</td>
                   <td>{mentor.email}</td>
+                  <td>{mentor.students}</td>
                 </tr>
               ))}
             </tbody>

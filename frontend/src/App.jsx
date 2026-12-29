@@ -24,6 +24,7 @@ import Project from './pages/student/Project'
 import Progress from './pages/student/Progress'
 import Certificate from './pages/student/Certificate'
 import Documents from './pages/student/Documents'
+import StaffDocuments from './pages/shared/StaffDocuments'
 
 import MentorDashboard from './pages/mentor/MentorDashboard'
 import Reviews from './pages/mentor/Reviews'
@@ -161,6 +162,7 @@ function App() {
             <Route path="students" element={<Students />} />
             <Route path="mentors" element={<Mentors />} />
             <Route path="certificates" element={<Certificates />} />
+            <Route path="documents" element={<StaffDocuments />} />{/* staff */}
           </Route>
         </Route>
 
@@ -182,6 +184,7 @@ function App() {
             <Route path="students" element={<MentorStudents />} />
             <Route path="projects" element={<MentorProjects />} />
             <Route path="reviews" element={<Reviews />} />
+            <Route path="documents" element={<StaffDocuments />} />{/* mentor */}
           </Route>
         </Route>
 

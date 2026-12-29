@@ -69,7 +69,7 @@ function Certificates() {
               {rows.map(r => (
                 <tr key={r.id}>
                   <td>{r.student}</td>
-                  <td>{r.project}</td>
+                  <td>{r.project} (#{r.project_id})</td>
                   <td>{r.certificate_number || '-'}</td>
                   <td>{r.status}</td>
                   <td>{actions(r)}</td>

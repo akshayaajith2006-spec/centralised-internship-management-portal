@@ -35,7 +35,7 @@ router.get('/admin/summary', staff, async (req, res) => {
 });
 
 router.get('/admin/mentors', staff, async (req, res) => {
-  const [rows] = await pool.query("SELECT id, email FROM users WHERE role='mentor' AND is_active=TRUE");
+  const [rows] = await pool.query("SELECT u.id, u.email, (SELECT COUNT(*) FROM project_assignments a WHERE a.mentor_id=u.id AND a.status<>'completed') AS students FROM users u WHERE u.role='mentor' AND u.is_active=TRUE");
   res.json({ success: true, data: rows });
 });
 
@@ -50,7 +50,7 @@ router.get('/admin/unassigned-students', staff, async (req, res) => {
 
 router.get('/admin/assignments', staff, async (req, res) => {
   const [rows] = await pool.query(
-    `SELECT a.id, a.status, s.name AS student, p.title AS project, m.email AS mentor,
+    `SELECT a.id, a.status, s.name AS student, p.title AS project, p.id AS project_id, m.email AS mentor,
             c.id AS certificate_id, c.certificate_number, c.revoked_at
      FROM project_assignments a
      JOIN student_profiles s ON s.user_id = a.student_id

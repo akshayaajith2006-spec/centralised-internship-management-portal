@@ -28,6 +28,7 @@ function Sidebar({ role }) {
       { name: 'Students', path: '/admin/students', icon: <FaUsers /> },
       { name: 'Mentors', path: '/admin/mentors', icon: <FaChalkboardTeacher /> },
       { name: 'Certificates', path: '/admin/certificates', icon: <FaCertificate /> },
+      { name: 'Documents', path: '/admin/documents', icon: <FaFilePdf /> },
     ],
 
     student: [
@@ -45,6 +46,7 @@ function Sidebar({ role }) {
       { name: 'Students', path: '/mentor/students', icon: <FaUsers /> },
       { name: 'Projects', path: '/mentor/projects', icon: <FaProjectDiagram /> },
       { name: 'Reviews', path: '/mentor/reviews', icon: <FaClipboardCheck /> },
+      { name: 'Documents', path: '/mentor/documents', icon: <FaFilePdf /> },
     ],
   }
 

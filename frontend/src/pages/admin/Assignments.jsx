@@ -73,7 +73,7 @@ function Assignments() {
       <form className="card shadow-sm p-4 mb-4" onSubmit={assign}>
         <h5>Assign Student to Project</h5>
         {dropdown('student', 'Approved student', data.students.map(s => [s.student_id, s.name]))}
-        {dropdown('project', 'Project', data.projects.map(p => [p.id, p.title]))}
+        {dropdown('project', 'Project', data.projects.map(p => [p.id, p.title + ' (#' + p.id + ')']))}
         {dropdown('mentor', 'Mentor', data.mentors.map(m => [m.id, m.email]))}
         <button className="btn btn-primary">Assign Project</button>
       </form>
@@ -89,7 +89,7 @@ function Assignments() {
               {data.records.map(r => (
                 <tr key={r.id}>
                   <td>{r.student}</td>
-                  <td>{r.project}</td>
+                  <td>{r.project} (#{r.project_id})</td>
                   <td>{r.mentor}</td>
                   <td>{r.status}</td>
                 </tr>

@@ -145,6 +145,7 @@ app.use('/api', require('./projects'));
 app.use('/api', require('./progress'));
 app.use('/api', require('./certificates'));
 app.use('/api', require('./documents'));
+app.use('/api', require('./notifications'));
 app.use('/api', require('./manage'));
 app.use((error, req, res, next) => {
   console.error(error.type || error);

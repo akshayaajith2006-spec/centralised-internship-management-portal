@@ -4,6 +4,7 @@ const PDFDocument = require('pdfkit');
 const { rateLimit } = require('express-rate-limit');
 const pool = require('./db');
 const requireRole = require('./guard');
+const { notify } = require('./notifications');
 
 const staff = requireRole('coordinator', 'admin');
 const fail = (res, status, code) => res.status(status).json({ success: false, error: { code } });
@@ -24,6 +25,7 @@ router.post('/assignments/:id/certificate', staff, async (req, res) => {
        SELECT id, ?, ?, ? FROM project_assignments WHERE id = ? AND status = 'completed'`,
       [number, hash(tokenFor(number)), req.session.userId, req.params.id]);
     if (!r.affectedRows) return fail(res, 409, 'NOT_COMPLETED');
+    await notify('project_assignments', req.params.id, 'Your certificate is available on the Certificate page.');
     res.status(201).json({ success: true, data: { id: r.insertId, certificate_number: number } });
   } catch (e) {
     if (e.code === 'ER_DUP_ENTRY') return fail(res, 409, 'ALREADY_ISSUED');

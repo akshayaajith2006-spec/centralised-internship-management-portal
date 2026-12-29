@@ -24,6 +24,7 @@ import Project from './pages/student/Project'
 import Progress from './pages/student/Progress'
 import Certificate from './pages/student/Certificate'
 import Documents from './pages/student/Documents'
+import Notifications from './pages/student/Notifications'
 import StaffDocuments from './pages/shared/StaffDocuments'
 
 import MentorDashboard from './pages/mentor/MentorDashboard'
@@ -64,25 +65,13 @@ function Home() {
             </Link>
           </div>
         </div>
-
-        <div className="hero-visual">
-          <div className="hero-decoration">
-            <span className="decoration-circle"></span>
-            <div className="hero-message">
-              <span>Learn.</span>
-              <span>Explore.</span>
-              <strong>Evolve.</strong>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* Features Section */}
       <section className="nextern-features" id="features">
         <div className="section-heading">
-          <span>WHAT YOU CAN DO</span>
           <h2>Everything in one place</h2>
-          <p>Manage your internship journey with ease.</p>
+          <p>From application to certificate.</p>
         </div>
 
         <div className="feature-grid">
@@ -113,7 +102,6 @@ function Home() {
       {/* About Section */}
       <section className="nextern-about" id="about">
         <div>
-          <span className="about-label">ABOUT NEXTERN</span>
           <h2>Manage your internship in one place</h2>
         </div>
 
@@ -127,7 +115,7 @@ function Home() {
       {/* Call to Action */}
       <section className="nextern-cta">
         <h2>Create your account</h2>
-        <p>Take the next step towards building your future.</p>
+        <p>Register to apply for an internship.</p>
         <Link to="/register" className="btn-sage">
           Join NEXTERN
         </Link>
@@ -170,6 +158,7 @@ function App() {
             <Route path="certificate" element={<Certificate />} />
             <Route path="profile" element={<Profile />} />
             <Route path="documents" element={<Documents />} />
+            <Route path="notifications" element={<Notifications />} />
           </Route>
         </Route>
 

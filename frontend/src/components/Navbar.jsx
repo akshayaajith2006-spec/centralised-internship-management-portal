@@ -19,7 +19,6 @@ function Navbar() {
     <nav className="nextern-dashboard-navbar">
       <div className="nextern-navbar-brand">
         <Link to="/">
-          <span className="brand-leaf">✦</span>
           NEXTERN<span className="brand-dot">.</span>
         </Link>
 

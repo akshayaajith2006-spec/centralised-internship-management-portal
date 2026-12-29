@@ -30,7 +30,6 @@ function MainLayout() {
           <Link to="/" className="nextern-logo">
             NEXTERN<span>.</span>
           </Link>
-          <p>Your journey. Your skills. Your next opportunity.</p>
         </div>
 
         <p>© 2026 NEXTERN. All rights reserved.</p>

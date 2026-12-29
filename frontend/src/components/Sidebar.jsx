@@ -84,8 +84,6 @@ function Sidebar({ role }) {
       </div>
 
       <div className="sidebar-bottom">
-        <div className="sidebar-decoration">✦</div>
-        <p>Learn. Explore. Evolve.</p>
         <span>NEXTERN Portal</span>
       </div>
     </aside>

@@ -41,7 +41,7 @@ function Home() {
       {/* Hero Section */}
       <section className="nextern-hero">
         <div className="hero-content">
-          <span className="hero-label">YOUR CAREER JOURNEY STARTS HERE</span>
+          <span className="hero-label">Internship Management Portal</span>
 
           <h1>
             Welcome to <span>NEXTERN</span>
@@ -68,7 +68,6 @@ function Home() {
         <div className="hero-visual">
           <div className="hero-decoration">
             <span className="decoration-circle"></span>
-            <span className="decoration-leaf">✦</span>
             <div className="hero-message">
               <span>Learn.</span>
               <span>Explore.</span>
@@ -89,25 +88,21 @@ function Home() {
         <div className="feature-grid">
 
           <div className="feature-card sage-card">
-            <div className="feature-icon">▣</div>
             <h3>Discover Opportunities</h3>
             <p>Find and apply for relevant internship opportunities.</p>
           </div>
 
           <div className="feature-card pink-card">
-            <div className="feature-icon">◇</div>
             <h3>Manage Projects</h3>
             <p>Work on assigned projects and submit your updates.</p>
           </div>
 
           <div className="feature-card sage-card">
-            <div className="feature-icon">▥</div>
             <h3>Track Progress</h3>
             <p>Monitor your internship and project progress.</p>
           </div>
 
           <div className="feature-card pink-card">
-            <div className="feature-icon">☆</div>
             <h3>Earn Certificates</h3>
             <p>Access your certificates after successful completion.</p>
           </div>
@@ -119,7 +114,7 @@ function Home() {
       <section className="nextern-about" id="about">
         <div>
           <span className="about-label">ABOUT NEXTERN</span>
-          <h2>Your journey. Your skills. Your next opportunity.</h2>
+          <h2>Manage your internship in one place</h2>
         </div>
 
         <p>
@@ -131,7 +126,7 @@ function Home() {
 
       {/* Call to Action */}
       <section className="nextern-cta">
-        <h2>Ready to begin your journey?</h2>
+        <h2>Create your account</h2>
         <p>Take the next step towards building your future.</p>
         <Link to="/register" className="btn-sage">
           Join NEXTERN

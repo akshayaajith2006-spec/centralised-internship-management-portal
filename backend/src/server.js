@@ -7,8 +7,9 @@ const MySQLStore = require('express-mysql-session')(session);
 const { rateLimit } = require('express-rate-limit');
 
 const app = express();
+app.set('trust proxy', 1);
 app.use(express.json());
-const allowedOrigins = ['http://localhost:5000', 'http://localhost:5173'];
+const allowedOrigins = ['http://localhost:5000', 'http://localhost:5173', process.env.RENDER_EXTERNAL_URL].filter(Boolean);
 app.use(require('cors')({ origin: allowedOrigins, credentials: true }));
 
 app.use((req, res, next) => {
@@ -147,6 +148,9 @@ app.use('/api', require('./certificates'));
 app.use('/api', require('./documents'));
 app.use('/api', require('./notifications'));
 app.use('/api', require('./manage'));
+const dist = require('path').join(__dirname, '../../frontend/dist');
+app.use(express.static(dist));
+app.use((req, res, next) => req.method === 'GET' && !req.path.startsWith('/api') ? res.sendFile('index.html', { root: dist }) : next());
 app.use((error, req, res, next) => {
   console.error(error.type || error);
   res.status(error.status || 500).json({ success: false, error: { code: 'SERVER_ERROR' } });

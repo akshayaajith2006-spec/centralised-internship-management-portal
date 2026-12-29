@@ -35,7 +35,7 @@ function Students() {
 
       await api.patch(`/admin/users/${user.id}`, {
         role: changes.role ?? user.role,
-        is_active: changes.is_active ?? user.is_active,
+        is_active: changes.is_active ?? Boolean(user.is_active),
       })
 
       setMessage('User updated successfully.')

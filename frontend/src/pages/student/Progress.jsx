@@ -192,7 +192,7 @@ function Progress() {
                 Due date: {milestone.due_date || 'Not specified'}
               </small>
               <p className="mb-0 mt-2">
-                Status: {milestone.is_done ? 'Completed' : 'Pending'}
+                Status: {milestone.done_at ? 'Completed' : 'Pending'}
               </p>
             </div>
           ))

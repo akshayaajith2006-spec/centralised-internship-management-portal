@@ -24,13 +24,18 @@ router.post('/documents', requireRole('student'), (req, res, next) => {
   res.status(201).json({ success: true, data: { id: r.insertId } });
 });
 
-const anyone = requireRole('student', 'coordinator', 'admin');
-// students get only their own rows; staff get all
-const visible = `SELECT d.id, d.owner_id, d.size, d.created_at, d.storage_key FROM uploaded_documents d
-  JOIN users me ON me.id = ? WHERE (me.role IN ('coordinator','admin') OR d.owner_id = me.id)`;
+const anyone = requireRole('student', 'mentor', 'coordinator', 'admin');
+// students get their own files, mentors their own students' files, staff get all
+const visible = `SELECT d.id, d.owner_id, s.name AS student, d.size, d.created_at, d.storage_key
+  FROM uploaded_documents d
+  JOIN users me ON me.id = ?
+  LEFT JOIN student_profiles s ON s.user_id = d.owner_id
+  WHERE (me.role IN ('coordinator','admin') OR d.owner_id = me.id
+    OR (me.role = 'mentor' AND EXISTS (SELECT 1 FROM project_assignments a
+      WHERE a.student_id = d.owner_id AND a.mentor_id = me.id)))`;
 
 router.get('/documents', anyone, async (req, res) => {
-  const [rows] = await pool.execute(visible, [req.session.userId]);
+  const [rows] = await pool.execute(`${visible} ORDER BY d.id DESC`, [req.session.userId]);
   res.json({ success: true, data: rows.map(({ storage_key, ...safe }) => safe) });
 });
 

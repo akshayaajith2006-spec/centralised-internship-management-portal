@@ -220,15 +220,15 @@ function Projects() {
                         <td>{formatDate(milestone.due_date)}</td>
                         <td>
                           <span className={`badge ${
-                            milestone.is_done
+                            milestone.done_at
                               ? 'bg-success'
                               : 'bg-warning text-dark'
                           }`}>
-                            {milestone.is_done ? 'Completed' : 'Pending'}
+                            {milestone.done_at ? 'Completed' : 'Pending'}
                           </span>
                         </td>
                         <td>
-                          {!milestone.is_done && (
+                          {!milestone.done_at && (
                             <button
                               className="btn btn-sm btn-success"
                               disabled={saving}

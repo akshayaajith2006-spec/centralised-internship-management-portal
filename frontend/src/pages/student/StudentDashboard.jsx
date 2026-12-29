@@ -88,21 +88,18 @@ function StudentDashboard() {
     {
       title: 'Application Status',
       value: applicationStatus,
-      icon: '📋',
       color: 'warning',
       link: '/student/application',
     },
     {
       title: 'Assigned Project',
       value: projectStatus,
-      icon: '💻',
       color: 'secondary',
       link: '/student/project',
     },
     {
       title: 'Certificate Status',
       value: certificateStatus,
-      icon: '🏆',
       color: 'secondary',
       link: '/student/certificate',
     },
@@ -113,25 +110,21 @@ function StudentDashboard() {
       title: 'My Profile',
       description: 'View and update your details',
       link: '/student/profile',
-      icon: '👤',
     },
     {
       title: 'My Application',
       description: 'Check your application status',
       link: '/student/application',
-      icon: '📄',
     },
     {
       title: 'My Project',
       description: 'View your assigned project',
       link: '/student/project',
-      icon: '💻',
     },
     {
       title: 'Submit Progress',
       description: 'Share your project updates',
       link: '/student/progress',
-      icon: '📊',
     },
   ]
 
@@ -140,7 +133,7 @@ function StudentDashboard() {
       <div className="mb-4">
         <h2>Welcome back, {student?.name || 'Student'}!</h2>
         <p className="text-muted">
-          Here's an overview of your internship journey.
+          Here's an overview of your internship.
         </p>
       </div>
 
@@ -156,7 +149,6 @@ function StudentDashboard() {
                     <h6 className="text-muted">{item.title}</h6>
                     <h5 className="text-dark mb-0">{item.value}</h5>
                   </div>
-                  <span className="fs-2">{item.icon}</span>
                 </div>
               </div>
             </Link>
@@ -232,7 +224,6 @@ function StudentDashboard() {
                 >
                   <div className="border rounded-3 p-3 h-100">
                     <div className="d-flex align-items-center gap-3">
-                      <span className="fs-3">{item.icon}</span>
                       <div>
                         <h6 className="mb-1">{item.title}</h6>
                         <small className="text-muted">

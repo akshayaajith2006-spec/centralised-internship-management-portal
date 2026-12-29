@@ -1,0 +1,24 @@
+.btn-sage,
+.btn.btn-sage {
+  background-color: #758061;
+  border: 1px solid #758061;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+}
+
+button.btn-sage:not(.btn) {
+  padding: 10px 20px;
+}
+
+.btn-sage:hover,
+.btn.btn-sage:hover {
+  background-color: #4a503e;
+  border-color: #4a503e;
+  color: #fff;
+}
+
+.btn-sage:disabled,
+.btn.btn-sage:disabled {
+  opacity: 0.6;
+}
